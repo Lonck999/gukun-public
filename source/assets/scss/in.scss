@@ -1,0 +1,1056 @@
+@use "helps/variablesUse" as *;
+
+main {
+  background: url(../images/index/HotBg.jpg);
+  background-size: 100%;
+  background-position: top center;
+  padding-bottom: 120px;
+
+  @include rwd1023 {
+    background-size: cover;
+    padding-bottom: 90px;
+  }
+}
+
+.inBanner {
+  height: 480px;
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 0 126px 0;
+  gap: 8px;
+  font-weight: bolder;
+  letter-spacing: 2px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #171717 31.51%, #7d7d7d 128.5%);
+    opacity: 0.3;
+  }
+
+  &.team {
+    background: url(../images/team/banner.jpg);
+    background-size: cover;
+    background-position: center;
+  }
+
+  &.hot {
+    background: url(../images/hot/banner.jpg);
+    background-size: cover;
+    background-position: center;
+  }
+
+  &.case {
+    background: url(../images/hot/banner2.jpg);
+    background-size: cover;
+    background-position: center;
+  }
+
+  &.public {
+    background: url(../images/publicImg/banner.jpg);
+    background-size: cover;
+    background-position: center;
+  }
+
+  &.review {
+    background: url(../images/review/banner.jpg);
+    background-size: cover;
+    background-position: center;
+  }
+
+  h2 {
+    font-size: 32px;
+    position: relative;
+    z-index: 1;
+
+    @include rwd767 {
+      font-size: 20px;
+    }
+  }
+
+  h3 {
+    font-size: 24px;
+    position: relative;
+    z-index: 1;
+
+    @include rwd767 {
+      font-size: 16px;
+    }
+  }
+
+  @include rwd767 {
+    aspect-ratio: 1/0.75;
+    height: auto;
+    padding: 32px 0 0 0;
+    justify-content: center;
+  }
+
+  @include rwd767 {
+    width: 100%;
+    height: 250px;
+  }
+
+  @include rwd576 {
+    height: 200px;
+  }
+}
+
+.inBox {
+  width: 100%;
+  padding-block: 80px;
+  padding-inline: 240px;
+
+  @include rwd1439 {
+    padding-inline: 180px;
+  }
+
+  @include rwd1279 {
+    padding-inline: 120px;
+  }
+
+  @include rwd1023 {
+    padding-inline: 108px;
+    padding-block: 46px;
+  }
+
+  @include rwd767 {
+    padding-block: 64px;
+    padding-inline: 32px;
+  }
+
+  @include rwd576 {
+    padding-block: 32px;
+    padding-inline: 24px;
+  }
+}
+
+.breadBox {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+
+  span {
+    &::before {
+      content: "/";
+      margin: 0 4px;
+    }
+  }
+
+  @include rwd576 {
+    font-size: 16px;
+  }
+}
+
+.tabBox {
+
+  .tab-title {
+    padding-bottom: 72px;
+
+    @include rwd767 {
+      padding-bottom: 24px;
+      margin: 0 -24px;
+    }
+  }
+
+  .tab-title {
+    display: flex;
+    justify-content: center;
+
+    li {
+      position: relative;
+
+      @include rwd767 {
+        width: 100%;
+      }
+
+      &::after {
+        content: "";
+        width: 100%;
+        height: 1px;
+        bottom: 0;
+        left: 0;
+        opacity: 0;
+        background: #fff;
+        position: absolute;
+        transition: $tr_Op;
+      }
+
+      a {
+        width: 280px;
+        height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: bolder;
+
+        @include rwd767 {
+          width: 100%;
+          font-size: 18px;
+          height: 72px;
+        }
+      }
+
+      &.active,
+      &:hover {
+        &::after {
+          opacity: 1;
+        }
+
+        a {}
+      }
+    }
+  }
+
+  .tab-inner {
+    // display: flex;
+    display: none;
+    flex-direction: column;
+    gap: 72px;
+
+    &.is-active {
+      display: flex;
+    }
+
+    @include rwd767 {
+      gap: 48px;
+    }
+
+    @include rwd576 {
+      gap: 40px;
+    }
+  }
+}
+
+.teamBox {
+  max-width: 1440px;
+  margin-inline: auto;
+
+  .one {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #fff;
+    padding: 0 0 72px 0;
+
+    @include rwd1023 {
+      flex-flow: column;
+    }
+
+    .img {
+      aspect-ratio: 707 / 438;
+      width: 700px;
+      flex-shrink: 0;
+
+      @include rwd1023 {
+        width: 100%;
+      }
+
+      img {
+        object-fit: cover;
+      }
+    }
+
+    .text {
+      padding: 0 48px;
+      line-height: 1.5;
+
+      @include rwd1023 {
+        padding: 48px 0 0 0;
+      }
+
+      .name {
+        font-size: 20px;
+        font-weight: bolder;
+        padding: 0 0 24px 0;
+        line-height: 1;
+      }
+    }
+  }
+
+  .two {
+    padding: 72px 0 0 0;
+
+    .area {
+      display: flex;
+      flex-flow: column;
+      gap: 16px;
+      margin-bottom: 72px;
+      line-height: 1.5;
+
+      &:last-child {
+        margin: 0;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: bolder;
+
+        @include rwd1023 {
+          font-size: 20px;
+        }
+      }
+
+      .say {}
+    }
+  }
+}
+
+.hotBox {
+
+  .hotArea {
+    background: $c_gray;
+
+    &.case {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 48px 40px;
+      gap: 80px;
+      align-items: stretch;
+
+      .left,
+      .right {
+        min-width: 0;
+
+        .title {
+          font-weight: 700;
+          font-size: 24px;
+          line-height: 150%;
+          letter-spacing: 0.02em;
+
+          @include rwd767 {
+            font-size: 20px;
+          }
+        }
+      }
+
+      .left {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 16px;
+        align-items: stretch;
+
+        .title.mobile {
+          display: none;
+        }
+
+        .slider-for {
+          width: 100%;
+
+          position: relative;
+
+          .slick-list,
+          .slick-track,
+          .slick-slide,
+          .slick-slide>div,
+          .img {
+            height: 100%;
+          }
+
+          .slick-arrow {
+            &::before {
+              content: "";
+              width: 48px;
+              height: 48px;
+              background: url(../images/icon/right_w.png);
+              background-size: 48px;
+              display: block;
+
+              @include rwd1023 {
+                width: 24px;
+                height: 24px;
+                background-size: 24px;
+              }
+            }
+
+            &.slick-prev,
+            &.slick-next {
+              width: 48px;
+              height: 48px;
+
+              @include rwd1023 {
+                width: 24px;
+                height: 24px;
+              }
+            }
+
+            &.slick-prev {
+              left: 8px;
+              z-index: 2;
+
+              &::before {
+                background: url(../images/icon/left_w.png);
+                background-size: 48px;
+
+                @include rwd1023 {
+                  background-size: 24px;
+                }
+              }
+            }
+
+            &.slick-next {
+              right: 8px;
+            }
+          }
+
+          .img {
+            aspect-ratio: 627 / 640;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              display: block;
+            }
+
+            @include rwd767 {
+              aspect-ratio: 328 / 333;
+            }
+          }
+        }
+
+        .slider-nav {
+
+          .slick-list {
+            padding: 0 !important;
+            text-align: left !important;
+          }
+
+          .slick-track {
+            display: flex;
+            gap: 16px;
+            margin-inline: 0 !important;
+
+            @include rwd1023 {
+              gap: 8px;
+            }
+
+            @include rwd767 {
+              gap: 8px;
+            }
+          }
+
+          .img {
+            width: 80px;
+            height: 80px;
+            aspect-ratio: 1 / 1;
+
+            img {
+              object-fit: cover;
+              max-width: inherit;
+              width: 100%;
+              height: 100%;
+            }
+
+            @include rwd1279 {
+              width: 60px;
+              height: 60px;
+            }
+
+            @include rwd1023 {
+              width: 50px;
+              height: 50px;
+            }
+
+            @include rwd767 {
+              width: 42px;
+              height: 42px;
+            }
+          }
+        }
+
+        @include rwd576 {
+
+          .title.mobile {
+            display: block;
+          }
+        }
+      }
+
+      .right {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        ul {
+          display: flex;
+          flex-flow: column;
+
+          li {
+            padding-block: 16px;
+            display: flex;
+            gap: 64px;
+            border-bottom: 1px solid #fff;
+
+            span {
+              font-weight: 700;
+              font-size: 16px;
+              line-height: 150%;
+              letter-spacing: 0.02em;
+
+              @include rwd767 {
+                font-size: 14px;
+                letter-spacing: 0em;
+              }
+            }
+
+            p {
+              font-weight: 400;
+              font-size: 16px;
+              line-height: 150%;
+              letter-spacing: 0em;
+
+              @include rwd767 {
+                font-size: 14px;
+              }
+            }
+
+            @include rwd1023 {
+              gap: 24px;
+            }
+
+            @include rwd767 {
+              padding-block: 8px;
+            }
+          }
+        }
+
+        @include rwd576 {
+
+          .title {
+            display: none;
+          }
+        }
+      }
+
+      @include rwd1279 {
+        gap: 48px;
+      }
+
+      @include rwd1023 {
+        gap: 36px;
+      }
+
+      @include rwd767 {
+        gap: 24px;
+        padding: 24px;
+      }
+
+      @include rwd576 {
+        grid-template-columns: 1fr;
+        padding: 0;
+      }
+    }
+
+    &.hot {
+      width: 100%;
+      padding: 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 2.4fr);
+      grid-template-areas:
+        "slider-for title"
+        "slider-for content-text"
+        "slider-for slider-nav";
+      grid-template-rows: auto 1fr auto;
+      row-gap: 32px;
+      column-gap: 64px;
+
+      >* {
+        min-width: 0;
+      }
+
+      .slider-for {
+        grid-area: slider-for;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1 / 1;
+        align-self: start;
+
+        .slick-arrow {
+          &::before {
+            content: "";
+            width: 48px;
+            height: 48px;
+            background: url(../images/icon/right_w.png);
+            background-size: 48px;
+            display: block;
+
+            @include rwd1023 {
+              width: 24px;
+              height: 24px;
+              background-size: 24px;
+            }
+          }
+
+          &.slick-prev,
+          &.slick-next {
+            width: 48px;
+            height: 48px;
+
+            @include rwd1023 {
+              width: 24px;
+              height: 24px;
+            }
+          }
+
+          &.slick-prev {
+            left: 8px;
+            z-index: 1;
+
+            &::before {
+              background: url(../images/icon/left_w.png);
+              background-size: 48px;
+
+              @include rwd1023 {
+                background-size: 24px;
+              }
+            }
+          }
+
+          &.slick-next {
+            right: 8px;
+          }
+        }
+
+        .slick-list,
+        .slick-track,
+        .slick-slide {
+          height: 100%;
+        }
+
+        .slick-slide>div {
+          height: 100%;
+        }
+
+        .img {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+      }
+
+      .slider-nav {
+        grid-area: slider-nav;
+
+        .slick-list {
+          padding: 0 !important;
+          text-align: left !important;
+        }
+
+        .slick-track {
+          display: flex;
+          gap: 16px;
+          margin-inline: 0 !important;
+
+          @include rwd767 {
+            gap: 8px;
+          }
+        }
+
+        .img {
+          width: 80px;
+          height: 80px;
+          aspect-ratio: 1/1;
+
+          img {
+            object-fit: cover;
+            max-width: inherit;
+            width: 100%;
+            height: 100%;
+          }
+
+          @include rwd767 {
+            width: 40px;
+            height: 40px;
+          }
+        }
+      }
+
+      .title {
+        grid-area: title;
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 150%;
+        letter-spacing: 0.02em;
+
+        @include rwd767 {
+          font-size: 20px;
+        }
+      }
+
+      .content-text {
+        grid-area: content-text;
+        max-height: clamp(100px, 25vw, 450px);
+        overflow-y: auto;
+        padding-right: 8px;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 150%;
+        letter-spacing: 0em;
+        position: relative;
+
+        @include rwd767 {
+          max-height: 220px;
+          padding-right: 4px;
+        }
+
+        @include rwd576 {
+          max-height: 176px;
+          overflow-y: scroll;
+
+          &::after {
+            content: "";
+            position: sticky;
+            display: block;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(180deg, transparent, #000);
+            opacity: 0.8;
+            pointer-events: none;
+          }
+        }
+      }
+
+      @include rwd1439 {
+        column-gap: 48px;
+      }
+
+      @include rwd1279 {
+        column-gap: 36px;
+        row-gap: 16px;
+        padding: 48px;
+      }
+
+      @include rwd1023 {
+        padding: 36px;
+        column-gap: 24px;
+      }
+
+      @include rwd767 {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 2fr);
+        padding: 24px 12px;
+        column-gap: 24px;
+        row-gap: 16px;
+      }
+
+      @include rwd576 {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "slider-for"
+          "slider-nav"
+          "title"
+          "content-text";
+        column-gap: 0;
+        row-gap: 16px;
+        padding: 0px;
+      }
+    }
+
+    @include rwd576 {
+      background: none;
+    }
+  }
+
+  @include rwd767 {
+    padding-top: 0;
+  }
+}
+
+.publicBox {
+  // padding-bottom: 141px;
+  max-width: 1440px;
+  margin-inline: auto;
+
+  .title {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 120%;
+    letter-spacing: 0.02em;
+    padding: 24px 0 48px 0;
+
+    @include rwd576 {
+      font-size: 24px;
+    }
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 72px 48px;
+    margin-bottom: 72px;
+
+    li {
+
+      a,
+      .a {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+
+        .img {
+          aspect-ratio: 272/175;
+          width: 270px;
+          flex-shrink: 0;
+          border-radius: 8px;
+          overflow: hidden;
+
+          img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+          }
+
+          @include rwd1439 {
+            width: 200px;
+          }
+
+          @include rwd1023 {
+            width: 270px;
+          }
+
+          @include rwd576 {
+            width: 120px;
+          }
+        }
+
+        p {
+          font-weight: 700;
+          font-size: 24px;
+          line-height: 150%;
+          letter-spacing: 0.02em;
+
+          // &.desktop {
+          //   display: block;
+          // }
+
+          // &.mobile {
+          //   display: none;
+          // }
+
+          @include rwd1439 {
+            font-size: 18px;
+          }
+
+          @include rwd1023 {
+            font-size: 24px;
+          }
+
+          @include rwd576 {
+            font-size: 14px;
+            letter-spacing: 0em;
+
+            // &.desktop {
+            //   display: none;
+            // }
+
+            // &.mobile {
+            //   display: block;
+            // }
+          }
+        }
+
+        @include rwd576 {
+          gap: 16px;
+        }
+      }
+
+      @include rwd1023 {
+        width: 100%;
+      }
+    }
+
+    @include rwd1439 {
+      gap: 72px 36px;
+    }
+
+    @include rwd1023 {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  @include rwd1023 {
+    // padding-inline: 108px;
+    // padding-block: 46px;
+    // padding-bottom: 100px;
+  }
+
+  @include rwd767 {
+    // padding-block: 64px;
+    // padding-inline: 32px;
+  }
+
+  @include rwd576 {
+    // padding-block: 32px;
+    // padding-inline: 24px;
+    // padding-bottom: 60px;
+  }
+}
+
+.imgBar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 374px;
+  overflow: hidden;
+
+  .imgBarTrack {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    transform: translate3d(0, 0, 0); // 減少閃爍
+    backface-visibility: hidden;
+    animation: imgBarMove 60s linear infinite;
+
+    img {
+      width: 561px;
+      height: 374px;
+      object-fit: cover;
+      flex: 0 0 561px;
+      display: block;
+
+      @include rwd767 {
+        width: 411px;
+        height: 257px;
+        flex: 0 0 411px;
+      }
+
+      @include rwd576 {
+        width: 273px;
+        height: 171px;
+        flex: 0 0 273px;
+      }
+    }
+  }
+
+  @include rwd767 {
+    height: 257px;
+  }
+
+  @include rwd576 {
+    height: 171px;
+  }
+}
+
+@keyframes imgBarMove {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(calc(var(--loopW) * -1), 0, 0);
+  }
+}
+
+.reviewBox {
+  .slider-nav {
+    margin-bottom: 64px;
+    padding: 0 32px;
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 12px;
+      left: 15px;
+      width: calc(100% - 30px);
+      height: 5px;
+      background: linear-gradient(90deg,
+          rgba(110, 110, 110, 0) 0%,
+          #d4d4d4 7.21%,
+          #d4d4d4 88.94%,
+          rgba(110, 110, 110, 0) 100%);
+    }
+
+    .slick-arrow.slick-disabled {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .slick-prev,
+    .slick-next {
+      top: auto;
+      transform: translate(0);
+      bottom: 7px;
+
+      &::before {
+        font-size: 30px;
+      }
+    }
+
+    .slick-prev {
+      left: 0;
+    }
+
+    .slick-next {
+      right: 0;
+    }
+
+    .dot {
+      display: flex;
+      flex-flow: column;
+      align-items: center;
+      cursor: pointer;
+
+      &:hover,
+      &.slick-current {
+        b {
+          box-shadow: none;
+        }
+      }
+
+      p {
+        font-weight: bolder;
+        margin-bottom: 5px;
+      }
+
+      b {
+        display: inline-block;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        background: #fff;
+        box-shadow: 0 0 0 7px rgba(115, 115, 115, 1) inset;
+        transition: box-shadow 0.15s ease-out;
+      }
+    }
+  }
+
+  .slider-for {
+    .data {
+      .img {
+        display: flex;
+        justify-content: center;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: bolder;
+        padding: 24px 0 16px 0;
+      }
+
+      .text {
+        line-height: 1.5;
+      }
+    }
+  }
+}

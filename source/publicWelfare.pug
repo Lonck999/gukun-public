@@ -1,0 +1,118 @@
+extend layout.pug                      
+
+block content  
+
+  main 
+    .inBanner.public
+      h2 PUBLIC WELFARE
+      h3 公益相關
+    .inBox
+      .publicBox      
+        .breadBox
+          a(href="") 首頁
+          span 公益相關
+        p.title 新聞連結
+        ul 
+          li 
+            a(href="https://api.example.com/archives/180511" target="_blank")
+              .img 
+                img(src="../images/publicImg/linkImg01.jpg" alt="")
+              p 贊助捐贈國際扶輪 3482 地區<br />第 100 場捐血活動經費
+          li 
+            .a
+              .img 
+                img(src="../images/publicImg/linkImg02.jpg" alt="")
+              p 鉅坤建設/弘鉅廣告<br />捐贈早產兒基金會 NT$ 5 萬元
+            
+            //- a(href="" target="_blank")
+            //-   .img 
+            //-     img(src="../images/publicImg/linkImg02.jpg" alt="")
+            //-   p 鉅坤建設/弘鉅廣告<br />捐贈早產兒基金會 NT$ 5 萬元
+            
+          li 
+            .a
+              .img 
+                img(src="../images/publicImg/linkImg03.jpg" alt="")
+              p 鉅坤建設/弘鉅廣告<br />捐贈 NT$ 10 萬元<br />予新北中信國小志工大隊與校隊
+            
+            //- a(href="" target="_blank")
+            //-   .img 
+            //-     img(src="../images/publicImg/linkImg03.jpg" alt="")
+            //-   p 鉅坤建設/弘鉅廣告 捐贈 NT$ 10 萬<br />予新北中信國小志工大隊與校隊
+
+        //- .pageBox 
+        //-   | Page
+        //-   select(name="pets")
+        //-     option(value="1") 1
+        //-     option(value="2") 2
+        //-     option(value="3") 3  
+        //-   | of 5
+
+    .imgBar
+      .imgBarTrack
+        img(src="../images/publicImg/imgBar01.png" alt="" aria-hidden="true")
+        img(src="../images/publicImg/linkImg01.jpg" alt="" aria-hidden="true")
+        img(src="../images/publicImg/linkImg02.jpg" alt="" aria-hidden="true")
+        img(src="../images/publicImg/linkImg03.jpg" alt="" aria-hidden="true")
+        img(src="../images/publicImg/imgBar05.png" alt="" aria-hidden="true")
+
+  link(rel="stylesheet" href="css/in.css")
+
+  script.
+
+    function setupImgBar(retry = 0) {
+      const bar = document.querySelector('.imgBar')
+      const track = document.querySelector('.imgBarTrack')
+      if (!bar || !track) return
+
+      // 清掉以前複製的
+      track.querySelectorAll('[data-clone="1"]').forEach(n => n.remove())
+
+      // 只抓「原始第一組」圖片
+      const originals = Array.from(track.querySelectorAll('img'))
+        .filter(img => !img.dataset.clone)
+        //- 依照有幾張圖設計
+        .slice(0, 5)
+
+      if (originals.length === 0) return
+
+      // 圖片還沒載好就稍後重試（最多重試 20 次 ≈ 2 秒）
+      const notReady = originals.some(img => !img.complete || img.naturalWidth === 0)
+      if (notReady) {
+        if (retry < 20) setTimeout(() => setupImgBar(retry + 1), 100)
+        return
+      }
+
+      // 計算一組寬度
+      let loopW = 0
+      originals.forEach(img => {
+        loopW += img.getBoundingClientRect().width
+      })
+      track.style.setProperty('--loopW', `${loopW}px`)
+
+      // 補到足夠寬：至少要 >= 容器寬 + 一組寬
+      const barW = bar.getBoundingClientRect().width
+      let guard = 0
+
+      while (track.scrollWidth < barW + loopW) {
+        originals.forEach(img => {
+          const clone = img.cloneNode(true)
+          clone.setAttribute('aria-hidden', 'true')
+          clone.dataset.clone = '1'
+          track.appendChild(clone)
+        })
+
+        guard++
+        // 防止 iOS 異常當機
+        if (guard > 10) break
+      }
+    }
+
+    $(window).on("load", function() {      
+      setupImgBar()
+    });
+
+    $(window).on("resize", function () {
+      clearTimeout(window.__imgbarTimer);
+      window.__imgbarTimer = setTimeout(() => setupImgBar(), 150)
+    });

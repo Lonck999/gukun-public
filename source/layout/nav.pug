@@ -1,0 +1,75 @@
+link(rel="stylesheet" href="./css/nav.css") 
+
+nav
+    h1 
+        a(href="index.html") 
+            img(src="../images/Logo.png" alt="")
+    a(href="javascript:;").back
+        img(src="../images/icon/back.png" alt="")
+    .ulBox
+        ul.ul
+            li 
+                a(href="index.html") 首頁
+            li 
+                a(href="index.html#indexAbout") 關於鉅坤
+            li 
+                a(href="team.html") 專業團隊
+            li.next
+                a(href="javascript:;") 
+                    | 鉅坤熱銷
+                    img(src="../images/icon/Vector.png" alt="")            
+                div.hotnav 
+                    a(href="hotCase.html#onet") 鉅坤熱銷個案  
+                    a(href="hot.html#onet") 自建熱銷    
+                    a(href="hot.html#twot") 代銷熱銷
+                    a(href="https://api.example.com/case.html" target="_blank") 代銷事業
+            li.next 
+                a(href="javascript:;") 
+                    | 建案開發
+                    img(src="../images/icon/Vector.png" alt="")  
+                div.casenav
+                    a(href="review.html") 精彩回顧&未來展望
+                    a(href="case.html#onet") 購地自建    
+                    a(href="case.html#twot") 地主合建      
+            li 
+                a(href="publicWelfare.html") 公益相關
+            li 
+                a(href="index.html#indexC") 聯絡我們  
+        .info 
+            p 台北市信義區基隆路二段189號16樓之1
+            p 02-8521-2966
+    a(href="javascript:;").sp_menu
+        span.l1
+        span.l2              
+
+script.
+
+    var ww = $(window).width();
+
+    $(".sp_menu").click(function(){
+        $("html").toggleClass("nos")
+        $(this).toggleClass("focus")
+        $("nav").toggleClass("open")
+        $(".ulBox").toggleClass("focus")
+        $(".next").removeClass("open")
+        $(".ul").removeClass("open")
+        $("h1").removeClass("none")
+        $(".back").removeClass("open")
+    });
+
+    $(".next").click(function(){
+        if(ww < 1025){
+            $(this).toggleClass("open")
+            $(".ul").toggleClass("open")
+            $("h1").toggleClass("none")
+            $(".back").toggleClass("open")
+        }
+
+    });
+
+    $(".back").click(function(){
+        $(this).toggleClass("open")
+        $(".ul").toggleClass("open")
+        $("h1").toggleClass("none")
+        $(".next").toggleClass("open")
+    });

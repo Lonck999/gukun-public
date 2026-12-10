@@ -1,0 +1,68 @@
+@use "helps/reset";
+@use "helps/variablesUse" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a{
+  color: #FFF;
+}
+
+img{
+  max-width: 100%;
+}
+
+html{
+  font-family: $fontNoto;
+  line-height: 1.2;
+  color: #FFF;
+
+  &.nos{
+    overflow: hidden;
+  }
+}
+
+.goTop{
+  position: fixed;
+  bottom: 130px;
+  right: 46px;
+  width: 65px;
+  height: 65px;
+  z-index: 2;
+  opacity: 0;
+  transition: $tr_Op, transform 0.15s ease-out;
+
+  &:hover{
+    transform: scale(0.69);
+  }
+
+  @include rwd1023{
+    right: 24px;
+    bottom: 24px;
+    width: 45px;
+    height: 45px;
+  }
+
+  &.focus{
+    opacity: 1;
+  }
+}
+
+.pageBox{
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  font-weight: bolder;
+
+  select{
+    height: 40px;
+    border-radius: 8px;
+    padding: 0 24px 0 16px;
+    outline: none;
+    font-weight: bolder;
+  }
+}

@@ -1,0 +1,300 @@
+extend layout.pug                      
+
+block content  
+
+  main 
+    .inBanner.case
+      h2 DEVELOPMENT
+      h3 
+        | 鉅坤熱銷個案
+        span#onet
+        span#twot
+
+    .inBox.hotBox
+      .tabBox
+        ul.tab-title
+          li
+            a(href="javascript:;" data-tablink="one") 宏江鉅
+          li
+            a(href="javascript:;" data-tablink="two") 鉅坤龍潭案 
+        .tab-inner-wrap
+          #one.tab-inner
+            .hotArea.case
+              .left
+                .slider-for
+                  .img 
+                    img(src="../images/case/yilan/yilan_img01.jpg" alt="")
+                  .img 
+                    img(src="../images/case/yilan/yilan_img02.png" alt="")
+                .slider-nav
+                  .img 
+                    img(src="../images/case/yilan/yilan_img01.jpg" alt="")
+                  .img 
+                    img(src="../images/case/yilan/yilan_img02.png" alt="")
+              .right 
+                p.title 宏江鉅
+                ul
+                  li 
+                    span 投資興建
+                    p 宏江開發與鉅坤建設聯合開發自建案
+                  li 
+                    span 基地面積
+                    p 約 510 坪
+                  li 
+                    span 地　　號
+                    p 宜蘭縣羅東鎮維揚段土地
+                  li 
+                    span 使用分區
+                    p 商業區及住宅區
+                  li 
+                    span 規劃坪數
+                    p 主力產品約 22 坪
+                  li 
+                    span 興建規劃
+                    p 預計興建集合住宅大樓
+                  li 
+                    span 總銷面積
+                    p 規劃中
+                  li 
+                    span 總銷金額
+                    p 約 NT$ 8.8 億
+                  li 
+                    span 建照號碼
+                    p 預計 2026 Q1 取得建照
+                  li 
+                    span 預計推案
+                    p 2026 Q1
+                  li 
+                    span 銷售方式
+                    p 規劃中
+                  li 
+                    span 接待中心
+                    p 規劃中
+                  li 
+                    span 聯繫方式
+                    p 
+                  li 
+                    span Email
+                    p             
+
+          #two.tab-inner
+            .hotArea.case
+              .left
+                .slider-for
+                  .img 
+                    img(src="../images/case/longtan/longtan_img01.jpg" alt="")
+                  .img 
+                    img(src="../images/case/longtan/longtan_img03.jpg" alt="")
+                  .img 
+                    img(src="../images/case/longtan/longtan_img05.png" alt="")
+
+                .slider-nav
+                  .img 
+                    img(src="../images/case/longtan/longtan_img01.jpg" alt="")
+                  .img 
+                    img(src="../images/case/longtan/longtan_img03.jpg" alt="")
+                  .img 
+                    img(src="../images/case/longtan/longtan_img05.png" alt="")
+
+              .right 
+                p.title 鉅坤龍潭案_即將公開
+                ul
+                  li 
+                    span 投資興建
+                    p 鉅坤建設購地自建案
+                  li 
+                    span 基地面積
+                    p 約 470 坪
+                  li 
+                    span 地　　號
+                    p 桃園市龍潭區大平段土地
+                  li 
+                    span 使用分區
+                    p 都計農業區建地
+                  li 
+                    span 規劃坪數
+                    p 規劃中
+                  li 
+                    span 興建規劃
+                    p 預計興建獨棟與雙併別墅
+                  li 
+                    span 總銷面積
+                    p 約 920 坪
+                  li 
+                    span 總銷金額
+                    p 約 NT$ 3.2 億
+                  li 
+                    span 建照號碼
+                    p 預計 2026 Q3 取得建照
+                  li 
+                    span 預計推案
+                    p 2027 Q1
+                  li 
+                    span 銷售方式
+                    p 規劃中
+                  li 
+                    span 接待中心
+                    p 規劃中
+                  li 
+                    span 聯繫方式
+                    p 
+                  li 
+                    span Email
+                    p 
+
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css")
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css")
+
+  script(src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js")    
+
+  link(rel="stylesheet" href="css/in.css")  
+  script.
+
+    $(document).ready(function () {
+      tabCutoverCase();
+      tabClickCase();
+    });
+
+    $(".casenav a").on("click", function () {
+      if ($(this).attr("href").indexOf("onet") !== -1) {
+        $(".tab-title li").eq(0).trigger("click");
+      } else if ($(this).attr("href").indexOf("twot") !== -1) {
+        $(".tab-title li").eq(1).trigger("click");
+      }
+    });
+
+    function tabClickCase(){
+      if (window.location.href.includes("onet")) {
+        $(".tab-title li").eq(0).trigger("click");
+      } else if (window.location.href.includes("twot")) {
+        $(".tab-title li").eq(1).trigger("click");
+      }
+    }
+
+    // 初始化一個 hotArea 內的 slider（支援 for/fortwo 兩種命名）
+    function initSliderWithinCase($wrap) {
+      var $for = $wrap.find(".slider-for").first();
+      var $nav = $wrap.find(".slider-nav").first();
+      if (!$for.length || !$nav.length) return;
+
+      if ($for.hasClass("slick-initialized")) $for.slick("unslick");
+      if ($nav.hasClass("slick-initialized")) $nav.slick("unslick");
+
+      function getNavShow() {
+        return window.innerWidth < 768 ? 4 : 5;
+      }
+
+      var total = $nav.children().length;
+      var navShow = getNavShow();
+      var isMany = total > navShow;
+
+      $for.slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        fade: true,
+        asNavFor: isMany ? $nav : null
+      });
+
+      if (isMany) {
+        // 圖多：才同步 / 循環 / 可置中
+        $nav.slick({
+          slidesToShow: navShow,
+          slidesToScroll: 1,
+          variableWidth: true,
+          asNavFor: $for,
+          dots: false,
+          arrows: false,
+          focusOnSelect: true,
+          infinite: true,
+          centerMode: true,
+          swipe: true,
+          draggable: true,
+          touchMove: true,
+          responsive: [
+            {
+              breakpoint: 768,
+              settings: {
+                slidesToShow: 5,
+                infinite: total > 5,
+                centerMode: total > 5
+              }
+            }
+          ]
+        });
+      } else {
+        // 圖少：固定靠左、不移動
+        $nav.slick({
+          slidesToShow: navShow,   // 固定 7/6，右邊留空白但不置中
+          slidesToScroll: 1,
+          variableWidth: true,
+          dots: false,
+          arrows: false,
+          infinite: false,
+          centerMode: false,
+          swipe: false,
+          draggable: false,
+          touchMove: false
+        });
+
+        // 點縮圖控制主圖
+        $nav.off("click.navToFor").on("click.navToFor", ".slick-slide", function () {
+          var index = $(this).data("slick-index");
+          $for.slick("slickGoTo", index, true);
+        });
+
+        // 主圖切換只更新樣式
+        function setActiveThumb(i) {
+          $nav.find(".slick-slide").removeClass("is-current");
+          $nav.find('.slick-slide[data-slick-index="' + i + '"]').addClass("is-current");
+        }
+        setActiveThumb(0);
+
+        $for.off("afterChange.syncThumb").on("afterChange.syncThumb", function (e, slick, current) {
+          setActiveThumb(current);
+        });
+      }
+
+      setTimeout(function () {
+        $for.slick("setPosition");
+        $nav.slick("setPosition");
+      }, 80);
+    }
+
+    function initVisibleTabSlidersCase($tabInner) {
+      $tabInner.find(".hotArea").each(function () {
+        initSliderWithinCase($(this));
+      });
+    }
+
+    function tabCutoverCase() {
+      // 預設讓第一個 tab active（避免沒 active 時全都 display:none）
+      if (!$(".tab-title li.active").length) $(".tab-title li").eq(0).addClass("active");
+
+      var tablink = $(".tab-title li.active").find("a").data("tablink");
+
+      // 用 is-active 控制顯示
+      $(".tab-inner").removeClass("is-active");
+      var $current = $("#" + tablink).addClass("is-active");
+
+      initVisibleTabSlidersCase($current);
+
+      $(".tab-title li").off("click.caseTab").on("click.caseTab", function () {
+        var newTablink = $(this).find("a").data("tablink");
+
+        $(this).addClass("active").siblings(".active").removeClass("active");
+
+        $(".tab-inner").removeClass("is-active");
+        var $newTab = $("#" + newTablink).addClass("is-active");
+
+        requestAnimationFrame(function () {
+          initVisibleTabSlidersCase($newTab);
+
+          setTimeout(function () {
+            $newTab.find(".slick-initialized").slick("setPosition");
+          }, 80);
+        });
+
+        window.location.hash = (newTablink === "one") ? "onet" : "twot";
+      });
+    }

@@ -1,0 +1,44 @@
+doctype html
+html(lang="zh-Hant-TW")
+    head       
+        include layout/head.pug
+        link(rel="stylesheet" href="css/animate.css")   
+        script(src="./javascripts/vendor.js")          
+        link(rel="icon" href="./images/title.ico")
+    body
+        .layout
+            a(href="javascript:;" class="goTop") 
+                img(src="../images/icon/TOP-button.png" alt="")
+            include layout/nav.pug        
+            block content    
+            include layout/footer.pug  
+
+        script.
+            $(function () {
+                navB();
+            });
+            $(window).scroll(function () {
+                top_h();
+                navB();
+            });
+            var wh = $(window).height();
+            function top_h() {                
+                var ww = $(window).width();                
+                if ($(window).scrollTop() > wh) {                        
+                    $(".goTop").addClass("focus");                        
+                } else {
+                    $(".goTop").removeClass("focus");                        
+                }        
+            }
+
+            function navB(){
+                if ($(window).scrollTop() > wh/4) {                        
+                    $("nav").addClass("focus");                        
+                } else {
+                    $("nav").removeClass("focus");                        
+                }
+            }
+
+            $(".goTop").click(function goTop() {
+                $("html,body").stop(true, false).animate({ scrollTop: 0 }, 900);
+            });

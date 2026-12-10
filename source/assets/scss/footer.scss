@@ -1,0 +1,73 @@
+@use "helps/variablesUse" as *;
+
+footer {
+    background: #000;
+    padding-block: 48px;
+    padding-inline: 240px;
+
+    @include rwd1439 {
+        padding-inline: 180px;
+    }
+
+    @include rwd1279 {
+        padding-inline: 120px;
+    }
+
+    @include rwd1023 {
+        padding-inline: 108px;
+        padding-block: 46px;
+    }
+
+    @include rwd767 {
+        padding-inline: 54px;
+    }
+
+    @include rwd576 {
+        padding: 24px;
+    }
+
+    .box {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1440px;
+        margin: 0;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 150%;
+        letter-spacing: 0em;
+        margin-inline: auto;
+
+        p {
+            display: flex;
+            gap: 72px;
+
+            @include rwd1023 {
+                gap: 48px;
+            }
+
+            @include rwd576 {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @include rwd1023 {
+            width: 100%;
+            gap: 8px;
+        }
+
+        @include rwd576 {
+            flex-direction: column;
+            align-items: flex-start;
+
+            p:first-child {
+                order: 2;
+            }
+
+            p:last-child {
+                order: 1;
+            }
+        }
+    }
+}

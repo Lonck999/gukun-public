@@ -1,0 +1,304 @@
+extend layout.pug                      
+
+block content  
+
+  section
+
+  main
+    .bannerBox
+      img(src="../images/Index/BannerBg_mobile.jpg" class="mobile_banner" alt="mobile_banner")
+    .indexAbout#indexAbout
+      .box
+        .titleBox
+          .titleText#U1.op0.animate__animated ABOUT
+          .subTitleText#U2.op0.animate__animated 關於鉅坤
+
+        .aboutContentWrap#aboutWrap
+          p.aboutContent#aboutContent
+            span.aboutText
+              | 2022年，我們決定藉由一群秉持初心的建築人，做點不一樣的事，當別人從利益的角度去看待土地與建築，我們用『故事』去找尋地主曾經的記憶，聽他們述說從兒時回憶起到現在白髮蒼蒼，建築何嘗不是如此，從購入土地的那一刻起，故事的腳本由我們專業股東建築師開始著墨，揮灑及建造與環境共存共榮的百年建築為志業，品質是我們唯一的堅持，鉅坤建設股東由專業團隊所組成，包括新生代建築師林柏陽，深獲璞園建設等知名建商業主青睞，屢獲委託執行大型開發案、及曾任職上市公司土地開發主管等專業人士所組成團隊，營造委託知名大型甲級營造廠興建，彼此專業分工，秉持精工鉅作。
+          button.toggleBtn(type="button" aria-expanded="false" aria-controls="aboutContent")
+            img.toggleIcon(src="../images/icon/Vector.png" alt="展開/收合" class="toggleIcon" aria-hidden="true")
+            img.toggleIcon(src="../images/icon/Vector.png" alt="展開/收合" class="toggleIcon" aria-hidden="true")
+
+        video(controls playsinline)
+          source(src="../videos/gukun_index.mp4" type="video/mp4")
+          | 你的瀏覽器不支援影片播放
+
+    .indexHot
+      .box
+        .titleText#U3.op0.animate__animated DEVELOPMENT
+        .subTitleText#U4.op0.animate__animated 鉅坤熱銷
+        .area
+          .top
+            .mainCase#U111.op0.animate__animated
+              a.caseLink(href="hotCase.html#onet")
+                .left
+                  p.title 鉅坤熱銷個案
+                  p.content 當環境成為建築物的衣裳<br />每個城市 有自己的小調<br />公司自地自建案<br />羅東市心 稀有釋出<br />一城市 一半山<br /><br />宏江鉅 
+                  b
+              .sliderBox.caseSlider
+                .slide
+                  img(src="../images/index/silder/s1.png" alt="")
+                .slide
+                  img(src="../images/index/silder/s2.png" alt="")
+                .slide
+                  img(src="../images/index/silder/s4.png" alt="")
+                .slide
+                  img(src="../images/index/silder/s5.png" alt="")
+            .r
+              a(href="case.html#onet")#U222.op0.animate__animated 
+                p 建案開發
+                b
+              a(href="hot.html#onet")#U333.op0.animate__animated 
+                p 熱銷建案
+                b
+              a(href="https://api.example.com" target="_blank")#U444.op0.animate__animated 
+                p 關係企業
+                b
+          .bottom 
+            a(href="review.html").mobile-1_3.w-100#U888.op0.animate__animated 
+              p 精彩回顧&未來展望
+              b
+            a(href="publicWelfare.html")#U555.op0.animate__animated 
+              p 公益相關
+              b
+            a(href="case.html#twot")#U777.op0.animate__animated 
+              p 地主合建
+              b
+    .indexTeam       
+      .title 
+        .titleText#U5.op0.animate__animated ARCHITECTURE
+        .subTitleText#U6.op0.animate__animated 專業團隊
+      .bannerSlick 
+        .img 
+          img(src="../images/Index/TeamBg2.jpg" alt="")
+          .right 
+            p 林柏陽建築師 設計案 2018<br /><br />新竹市三民國小附設幼兒園以弧線營造孩童駐足的空間
+            a(href="team.html")
+              | 閱讀更多
+              img(src="../images/icon/right_b.png" alt="")
+        .img 
+          img(src="../images/Index/TeamBg1.jpg" alt="")
+          .right 
+            p 林柏陽建築師 設計案 2016<br /><br />台中世界花卉博覽會 遊客中心
+            a(href="team.html")
+              | 閱讀更多
+              img(src="../images/icon/right_b.png" alt="")
+      .box
+        .who 
+          .left 
+            p.img 
+              img(src="../images/Index/who.jpg" alt="")
+            .text
+              p.name 林柏陽 建築師
+              p 交通大學建築碩士、逢甲大學建築學士。關注建築的公共性與生活美學，致力於創造具人文關懷的空間。曾獲ADA新銳建築獎、《台灣住宅建築獎》首獎，現為林柏陽建築師事務所主持人，並參與實踐大學教學。
+
+    .imgBar
+      .imgBarTrack
+        img(src="../images/index/silder/s1.png" alt="" aria-hidden="true")
+        img(src="../images/index/silder/s2.png" alt="" aria-hidden="true")
+        img(src="../images/index/silder/s4.png" alt="" aria-hidden="true")
+        img(src="../images/index/silder/s5.png" alt="" aria-hidden="true")
+
+    .indexNews
+      .box
+        a(href="https://api.example.com" target="_blank")#U8.op0.animate__animated
+          P 
+            span 關係企業
+            b
+          p.img
+            img(src="../images/index/homeDream_logo.png" alt="home dream logo")
+
+    .indexC#indexC
+      .box 
+        .left CONTACT
+        .right
+          p.companyName 鉅坤建設股份有限公司
+          p 
+            img(src="../images/icon/map.png" alt="")
+            | 台北市信義區基隆路二段189號16樓之1
+          a(href="tel:+886-2-8521-2966")  
+            img(src="../images/icon/phone.png" alt="")
+            | 02-8521-2966
+          a(href="mailto:user@example.com")  
+            img(src="../images/icon/mail.png" alt="")
+            | user@example.com
+
+  link(rel="stylesheet" href="css/index.css")   
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css")
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css")
+
+  link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css")
+
+  //- script.      
+  script(src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js")    
+
+  script(src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js")
+  script(src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js")
+
+  script.
+
+    $('.bannerSlick').slick({      
+      infinite: true,      
+      arrows: false,
+      speed: 500,
+      autoplay: true,
+      fade: true,
+      cssEase: 'linear'
+    });
+
+    //- 建案開發輪播設定
+    $('.caseSlider').slick({
+      infinite: true,
+      arrows: false, 
+      dots: true,            
+      autoplay: true,
+      autoplaySpeed: 3000,
+      speed: 500,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+    }); 
+
+    function isMobileAbout() {
+      return window.matchMedia("(max-width: 768px)").matches;
+    }
+
+    function resetAboutCollapse() {
+      var $wrap = $('#aboutWrap');
+      var $btn = $wrap.find('.toggleBtn');
+      if (!$wrap.length || !$btn.length) return;
+
+      // 進入手機版預設收合；回到桌機則清狀態（桌機不需要 max-height）
+      $wrap.removeClass('is-open');
+      $btn.attr('aria-expanded', 'false');
+    }
+
+    // DOM Ready 就先綁事件（不用等圖片/影片 load）
+    $(function () {
+      var $wrap = $('#aboutWrap');
+      if (!$wrap.length) return;
+
+      var $btn = $wrap.find('.toggleBtn');
+      if (!$btn.length) return;
+
+      // 初始狀態
+      resetAboutCollapse();
+
+      $btn.on('click', function () {
+        if (!isMobileAbout()) return;
+        $wrap.toggleClass('is-open');
+        var expanded = $wrap.hasClass('is-open');
+        $btn.attr('aria-expanded', expanded ? 'true' : 'false');
+      });
+
+      // 斷點切換時重置（避免桌機也卡住）
+      $(window).on('resize', function () {
+        resetAboutCollapse();
+      });
+    });
+
+    function setupImgBar(retry = 0) {
+      const bar = document.querySelector('.imgBar')
+      const track = document.querySelector('.imgBarTrack')
+      if (!bar || !track) return
+
+      // 清掉以前複製的
+      track.querySelectorAll('[data-clone="1"]').forEach(n => n.remove())
+
+      // 只抓「原始第一組」圖片（假設你 pug 只放 4 張）
+      const originals = Array.from(track.querySelectorAll('img'))
+        .filter(img => !img.dataset.clone)
+        .slice(0, 4)
+
+      if (originals.length === 0) return
+
+      // 圖片還沒載好就稍後重試（最多重試 20 次 ≈ 2 秒）
+      const notReady = originals.some(img => !img.complete || img.naturalWidth === 0)
+      if (notReady) {
+        if (retry < 20) setTimeout(() => setupImgBar(retry + 1), 100)
+        return
+      }
+
+      // 計算一組寬度
+      let loopW = 0
+      originals.forEach(img => {
+        loopW += img.getBoundingClientRect().width
+      })
+      track.style.setProperty('--loopW', `${loopW}px`)
+
+      // 補到足夠寬：至少要 >= 容器寬 + 一組寬
+      const barW = bar.getBoundingClientRect().width;
+
+      let guard = 0
+      while (track.scrollWidth < barW + loopW) {
+        originals.forEach(img => {
+          const clone = img.cloneNode(true)
+          clone.setAttribute('aria-hidden', 'true')
+          clone.dataset.clone = '1'
+          track.appendChild(clone)
+        })
+
+        guard++
+        if (guard > 10) break
+      }
+    }
+
+    $(window).on("load", function() {      
+      var controller = new ScrollMagic.Controller();
+      var scene = new ScrollMagic.Scene({triggerElement: "#indexAbout"})
+      .setClassToggle("#U1", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#indexAbout"})
+      .setClassToggle("#U2", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: ".indexHot"})
+      .setClassToggle("#U3", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: ".indexHot"})
+      .setClassToggle("#U4", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: ".indexTeam"})
+      .setClassToggle("#U5", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: ".indexTeam"})
+      .setClassToggle("#U6", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: ".indexNews"})
+      .setClassToggle("#U7", "animate__fadeIn")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: ".indexNews"})
+      .setClassToggle("#U8", "animate__fadeIn")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U111", "animate__fadeInLeft")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U222", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U333", "animate__fadeInRight")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U444", "animate__fadeInUp")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U555", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U666", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U777", "animate__fadeInDown")      
+      .addTo(controller);
+      var scene = new ScrollMagic.Scene({triggerElement: "#U4"})
+      .setClassToggle("#U888", "animate__fadeInUp")      
+      .addTo(controller);
+
+      setupImgBar()
+    });
+
+    $(window).on("resize", function () {
+      clearTimeout(window.__imgbarTimer);
+      window.__imgbarTimer = setTimeout(() => setupImgBar(), 150)
+    });
